@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1年の振り返り マンガ劇ワークショップ｜ありえる楽考</title>
+<meta name="description" content="振り返りの場面を描いたマンガを、役を分けて声に出して読みながら、自分の1年を思い出す90分。年末の10日間、ファシリ1人と参加者3人がそろった時間に開けます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arieru39.github.io/ariel-apps/nenfuri/">
+<meta property="og:title" content="1年の振り返り マンガ劇ワークショップ｜ありえる楽考">
+<meta property="og:description" content="マンガを役を分けて読みながら、1年を思い出す90分。年末の10日間のどの時間でも、4人そろえば開けます。いま「あと1人」の時間から選べます。">
+<meta property="og:image" content="https://arieru39.github.io/ariel-apps/nenfuri/manga/p1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fff; --ink:#2b2622; --sub:#6f665e; --line:#e8dfd3;
+  --orange:#f07a1a; --orange-bg:#fff1e4; --green:#2e9e5b; --green-bg:#e9f7ef;
+  --blue:#3b7bd8; --blue-bg:#eaf2fd; --gray:#a59a8f;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.7}
+a{color:var(--blue)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 140px}
+header .kicker{margin:0;color:var(--sub);font-size:.85rem}
+header h1{margin:.2em 0 .4em;font-size:1.6rem;line-height:1.35}
+header h1 span{font-size:1.15rem;color:var(--orange)}
+header .lead{margin:0 0 .6em}
+.links{margin:.4em 0 0;font-size:.95rem}
+.testbar{background:#222;color:#fff;font-size:.85rem;text-align:center;padding:6px}
+.statusline{margin:14px 0 0;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:.9rem;color:var(--sub)}
+.statusline.warn{background:#fff7e8;border-color:#f3d39b;color:#7a5200}
+section{margin-top:26px}
+h2{font-size:1.1rem;margin:0 0 10px}
+.hint{color:var(--sub);font-size:.88rem;margin:-4px 0 10px}
+
+/* あと1人 */
+#almost{background:var(--orange-bg);border:2px solid var(--orange);border-radius:16px;padding:14px}
+#almost h2{color:#b34f00}
+.almost-item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;border:1px solid #f6c79c}
+.almost-item .when{flex:1;font-weight:700}
+.almost-item .who{display:block;font-weight:400;font-size:.85rem;color:var(--sub)}
+.almost-empty{background:#fff;border-radius:12px;padding:10px 12px;font-size:.92rem;color:var(--sub)}
+.done-list{margin-top:10px;font-size:.88rem;color:#1f6b3f}
+
+/* 入力 */
+.field{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+textarea{min-height:70px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid #d9cdbf;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.small{font-size:.82rem;color:var(--sub);margin:6px 0 0}
+
+/* 時間帯カード */
+.slot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;position:relative}
+.slot.c1{border-color:#bcd3f3}
+.slot.c2{border:2px solid var(--orange);background:linear-gradient(0deg,#fff,#fffaf4)}
+.slot.c3{border:2px solid var(--green)}
+.slot.past{opacity:.45}
+.slot .when{font-size:1.15rem;font-weight:700}
+.slot .when small{font-weight:400;color:var(--sub);font-size:.8rem;margin-left:6px}
+.slot .local{display:block;font-size:.8rem;color:var(--sub);font-weight:400}
+.seats{display:flex;gap:8px;margin:10px 0 6px}
+.seat{flex:1;min-width:0;border:1.5px dashed #cdbfae;border-radius:12px;padding:6px 8px;text-align:center;font-size:.85rem;color:var(--gray)}
+.seat b{display:block;font-size:.72rem;letter-spacing:.05em}
+.seat .nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:700}
+.seat.on{border-style:solid;border-color:#b9a891;background:#faf5ee}
+.seat.me{border-color:var(--orange);background:var(--orange-bg)}
+.seat.me .nm{color:#b34f00}
+.status{font-weight:700;font-size:.98rem}
+.c0 .status{color:var(--gray)}
+.c1 .status{color:var(--blue)}
+.c2 .status{color:#c85d00}
+.c3 .status{color:var(--green)}
+.extra{font-size:.85rem;color:var(--sub);margin-top:2px}
+.pick{margin-top:10px;width:100%;font:inherit;font-weight:700;padding:11px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.pick[aria-pressed=true]{background:var(--ink);color:#fff}
+.pick:disabled{border-color:#ccc;color:#aaa;cursor:default}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,122,26,.35)}50%{box-shadow:0 0 0 7px rgba(240,122,26,0)}}
+.badge{position:absolute;top:-10px;right:12px;background:var(--orange);color:#fff;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.c3 .badge{background:var(--green)}
+
+/* 下のバー */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar .txt{flex:1;font-size:.88rem;line-height:1.45}
+.bar .txt b{color:#b34f00}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:12px 16px;background:var(--orange);color:#fff;cursor:pointer;white-space:nowrap}
+.btn:disabled{background:#ccc;cursor:default}
+.linkbtn{background:none;border:none;color:var(--sub);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;padding:0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:10px 16px;border-radius:12px;
+  font-size:.9rem;max-width:92%;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+footer{margin-top:30px;font-size:.85rem;color:var(--sub)}
+
+/* 入口（ヒーロー） */
+.quote{margin:12px 0;padding:12px 14px;background:#fff;border-left:4px solid var(--orange);border-radius:0 12px 12px 0;font-size:.95rem}
+.quote b{display:block;font-size:1.02rem;line-height:1.6}
+.quote span{display:block;color:var(--sub);font-size:.82rem;margin-top:4px}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.hbtn{font:inherit;font-size:.92rem;font-weight:700;border-radius:999px;padding:8px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.hbtn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* マンガ・動画・文章 */
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:12px}
+.tab{font:inherit;font-weight:700;font-size:.95rem;border:none;background:none;padding:8px 12px;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;color:var(--sub)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--orange)}
+.manga{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:12px;scrollbar-width:none}
+.manga::-webkit-scrollbar{display:none}
+.manga figure{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.manga img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#efe7dc;border-radius:12px;display:block}
+.manga figcaption{font-size:.8rem;color:var(--sub);margin-top:4px}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.mnav button{font:inherit;font-size:.9rem;border:1px solid #d9cdbf;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.mnav button:disabled{opacity:.35;cursor:default}
+.mnav .count{font-size:.9rem;color:var(--sub)}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:12px;overflow:hidden;cursor:pointer;background:#000 center/cover no-repeat;padding:0}
+.yt::after{content:"";position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);background:rgba(220,30,30,.92);border-radius:14px}
+.yt::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;z-index:1}
+.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{font-size:.88rem;margin:6px 0 14px}
+.prose details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px}
+.prose summary{font-weight:700;cursor:pointer}
+.prose p,.prose ol,.prose ul{margin:.5em 0}
+.prose ol,.prose ul{padding-left:1.3em}
+.prose table{border-collapse:collapse;font-size:.88rem;width:100%}
+.prose td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}
+.prose td:first-child{white-space:nowrap;font-weight:700;padding-right:10px}
+
+/* Discord から取り込んだ人・未定 */
+.seat.dc{background:#f1f0fb;border-color:#b8b2e6}
+.maybe{font-size:.85rem;color:#6a5fc1;margin-top:2px}
+footer ul{padding-left:1.2em;margin:.4em 0}
+
+/* 時間の表 */
+.gridbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:center;font-size:.85rem;color:var(--sub);margin-bottom:6px}
+.gridbar label{display:flex;gap:6px;align-items:center;font-weight:400;margin:0}
+.gscroll{overflow:auto;max-height:76vh;background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+.gscroll table{border-collapse:separate;border-spacing:0}
+.gscroll th{background:#fff;font-size:.78rem;padding:6px 4px;white-space:nowrap;border-bottom:1px solid var(--line);font-weight:700}
+.gscroll thead th{position:sticky;top:0;z-index:2}
+.gscroll tbody th,.gscroll thead th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.gscroll thead th:first-child{z-index:3}
+.gscroll th.sat{color:#1d5fa8}.gscroll th.sun{color:#b3261e}
+.gscroll td{padding:2px;border-bottom:1px solid var(--line)}
+.cell{display:block;width:92px;height:50px;border:2px solid transparent;border-radius:8px;background:transparent;font:inherit;font-size:.76rem;line-height:1.25;padding:2px 3px;text-align:center;overflow:hidden;cursor:pointer;color:var(--ink)}
+.cell strong,.cell span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell strong{font-size:.74rem}
+.cell span{font-size:.68rem;color:var(--sub)}
+.cell:hover:not(:disabled){border-color:#c8b9a6}
+.cell.some{background:var(--blue-bg)}
+.cell.almost{background:#ffd35c}
+.cell.full{background:var(--green);color:#fff}
+.cell.full span{color:#e8fff1}
+.cell.mine{border-color:var(--ink)}
+.cell.mine strong::before{content:"✓ "}
+.cell:disabled{background:#f1ede8;cursor:default;opacity:.55}
+.only .cell:not(.almost){opacity:.18}
+.wide{width:min(1200px,calc(100vw - 24px));position:relative;left:50%;transform:translateX(-50%)}
+@media (min-width:1080px){
+  .gscroll{max-height:none;overflow:visible}           /* PC では表をまるごと見せ、見出しは画面の上に貼りつく */
+  .gscroll table{width:100%;table-layout:fixed}        /* 10日分を同じ幅で並べる */
+  .gscroll thead th:first-child{width:58px}
+  .cell{width:100%;height:46px}
+}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.role{border:1.5px solid #d9cdbf;background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:.92rem;cursor:pointer;text-align:left}
+.role small{display:block;font-size:.76rem;color:var(--sub)}
+.role[aria-pressed=true]{border-color:var(--orange);background:var(--orange-bg)}
+.need{display:block;font-size:.8rem;color:#b34f00;font-weight:700}
+.room{margin-top:6px;font-size:.85rem}
+.room input{width:100%;font:inherit;font-size:.85rem;padding:7px 9px;border:1px solid #d9cdbf;border-radius:8px;margin-top:4px}
+.room .row{display:flex;gap:6px;margin-top:4px}
+.room .row button,.mini{font:inherit;font-size:.8rem;border:1px solid var(--ink);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.open-item{background:#fff;border:1px solid #bfe3cd;border-radius:12px;padding:10px 12px;margin-top:8px}
+.open-item .when{font-weight:700}
+.open-item .who{font-size:.85rem;color:var(--sub)}
+.saveline{font-size:.8rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="testbar" id="testbar" hidden>テスト中です（この画面の登録は、本番の人数には入りません）</div>
+<div class="wrap">
+
+<header>
+  <p class="kicker">ありえる楽考｜年末のマンガ読書会</p>
+  <h1>1年の振り返り<br><span>マンガ劇ワークショップ（90分・オンライン）</span></h1>
+  <p class="lead">振り返りの場面を描いたマンガを、役を分けて声に出して読みながら、自分の1年を思い出します。</p>
+  <div class="quote"><b>「こんなにいいことがいっぱいあったのに、すっかり忘れていた」</b><span>── マンガの中の3人が、手帳を1月から開き直して出会った言葉です</span></div>
+  <p class="lead"><strong>年末の10日間（12/22〜31）の、どの時間でも開けます。</strong>🎤 ファシリ1人と参加者3人がそろった時間に、その4人で開きます。ファシリは、1回やったことがあれば誰でもできます。</p>
+  <div class="hbtns">
+    <a class="hbtn primary" href="#pick">🗓 時間を選ぶ</a>
+    <button class="hbtn" type="button" data-go="manga">📖 マンガで見る</button>
+    <button class="hbtn" type="button" data-go="video">🎬 動画で見る</button>
+    <button class="hbtn" type="button" data-go="text">📝 文章で読む</button>
+  </div>
+  <p class="statusline" id="statusline">みんなの登録を読み込んでいます…</p>
+</header>
+
+<section id="almost" aria-live="polite">
+  <h2>🔥 あと1人で開ける時間</h2>
+  <div id="almostList"></div>
+  <h2 style="margin-top:14px;color:var(--green)">✅ 開ける時間（4人そろった）</h2>
+  <div id="openList"></div>
+</section>
+
+<section id="know">
+  <h2>どんな回か（マンガ・動画・文章）</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" type="button" role="tab" data-tab="manga" aria-selected="true">📖 マンガ</button>
+    <button class="tab" type="button" role="tab" data-tab="video" aria-selected="false">🎬 動画</button>
+    <button class="tab" type="button" role="tab" data-tab="text" aria-selected="false">📝 文章</button>
+  </div>
+
+  <div class="panel" data-panel="manga">
+    <p class="hint">当日は、このマンガを役を分けて声に出して読みます（ハル・ナツ・アキは参加者が1人ずつ、ファシリの役と場面の説明はその回のファシリが読みます）。右上から左下へ読みます。画像を押すと大きく開きます。</p>
+    <div class="manga" id="manga">
+      <figure><a href="manga/p1.jpg" target="_blank" rel="noopener"><img src="manga/p1.jpg" width="1600" height="900" alt="1ページ目。年の暮れ、ファシリ・ハル・ナツ・アキの4人が丸いテーブルを囲む。ファシリ「今日は、1年を振り返ります。反省会ではありません。まずは、感じたことからお話ください」。ハル「今年も、できなかったことばかりで」、アキ「わたしも、たいしたことはしていません」、ナツ「ぼくは、特に何もなかったなあ」"></a></figure>
+      <figure><a href="manga/p2.jpg" target="_blank" rel="noopener"><img src="manga/p2.jpg" width="1600" height="900" loading="lazy" alt="2ページ目。ファシリ「できなかったことから見るのは、締め切りのある仕事の点検では役に立ちます。ただ、1年の大きさで振り返るときは、順番を変えます。事実を先に、解釈をあとに」。アキ「……解釈、かもしれません」"></a></figure>
+      <figure><a href="manga/p3.jpg" target="_blank" rel="noopener"><img src="manga/p3.jpg" width="1600" height="900" loading="lazy" alt="3ページ目。3人が手帳をめくりはじめる。ファシリ「手帳を1月から開いて、月ごとに書きます。その月のいちばんいい仕事と、喜んでくれた人を1人」。ここで読む手を止めて、あなたも今年の手帳を1月から開いてください"></a></figure>
+      <figure><a href="manga/p4.jpg" target="_blank" rel="noopener"><img src="manga/p4.jpg" width="1600" height="900" loading="lazy" alt="4ページ目。ハル「5月。後輩と仕事の手順を書き直したら『ハルさんのおかげで、辞めずにすみました』と言われたんです」。ナツ「8月。近所の子どもたちに店の仕事を見せたら、手紙が届いて」。アキ「10月。読書会に初めて来た人が『ここに来ると、話せます』と」"></a></figure>
+      <figure><a href="manga/p5.jpg" target="_blank" rel="noopener"><img src="manga/p5.jpg" width="1600" height="900" loading="lazy" alt="5ページ目。ハル「こんなにいいことがいっぱいあったのに、すっかり忘れていた」。ナツ「ここで、振り返りをしなかったら、思い出さないままで、もったいない」。アキ「これは、絶対やった方がいい」。ファシリは何も言い足さず、砂時計をそっとひっくり返す"></a></figure>
+      <figure><a href="manga/p6.jpg" target="_blank" rel="noopener"><img src="manga/p6.jpg" width="1600" height="900" loading="lazy" alt="6ページ目。思い出したことを材料に、1年をありえるシートに書く。ファシリ「1年でいちばん止まっていたのは、見る、考える、動く、のどこですか。1つだけ」。ハル「見る、です。できなかったことの一覧ばかり、見ていました」"></a></figure>
+      <figure><a href="manga/p7.jpg" target="_blank" rel="noopener"><img src="manga/p7.jpg" width="1600" height="900" loading="lazy" alt="7ページ目。書いた紙を隣の人に読んでもらう。アキ「ハルさん、5月のことを『たまたま』と書いていますね。わたしには、たまたまには見えません」。ファシリ「自分の見方は、自分では見えません。だから、読んでもらいます」"></a></figure>
+      <figure><a href="manga/p8.jpg" target="_blank" rel="noopener"><img src="manga/p8.jpg" width="1600" height="900" loading="lazy" alt="8ページ目。2027年の最初の一歩を、24時間以内にできることで、誰か1人が入る形で決める。ハル「明日、後輩に『あのとき、何がいちばん助けになった？』と聞きます」。ナツ「今夜、手紙をくれた子に、返事を書きます」。アキ「次の読書会の案内を、あの人に、最初に送ります」"></a></figure>
+    </div>
+    <div class="mnav">
+      <button type="button" id="mPrev">‹ 前へ</button>
+      <span class="count" id="mCount">1 / 8</span>
+      <button type="button" id="mNext">次へ ›</button>
+    </div>
+    <p class="small">※ マンガに出てくる3人の参加者（ハル・ナツ・アキ）と、その1年は架空です。</p>
+  </div>
+
+  <div class="panel" data-panel="video" hidden>
+    <div id="videos"></div>
+  </div>
+
+  <div class="panel prose" data-panel="text" hidden>
+    <details open>
+      <summary>なぜ、年末にこの回をひらくのか</summary>
+      <p>主催の鈴木は、今年の4月から毎日デイリーノートをつけてきました。グループコーチングの記録は、12月12日の時点で569回分になりました。ところが、その中で「気づき・学び」の欄を書いていたのは、21回分だけでした。場には出ていたのに、自分の中に何が残ったのかは、ほとんど書いていなかったのです。</p>
+      <p>そこで、年末の10日間のマンガ読書会は、<b>1年の振り返り</b>の回にします。</p>
+    </details>
+    <details>
+      <summary>ふりかえりが、反省会になってしまう理由</summary>
+      <p><b>「振り返りとは、できなかったことを見つけて、反省することだ」</b></p>
+      <p>この考えは、締め切りのある仕事の点検では、よく当たります。足りないところを見つけて直せば、次は間に合います。だから、間違いではありません。</p>
+      <p>ただ、1年という大きさで自分をふりかえるときには、効かなくなる場面があります。できなかったことの一覧から見始めると、その1年、誰に会って、誰が喜んでくれたのかが、目に入らなくなるからです。</p>
+    </details>
+    <details>
+      <summary>役を決めて読む、とは</summary>
+      <ul>
+        <li>参加者が、ハル・ナツ・アキの役を1人ずつ受け持ち、自分の役のセリフを声に出して読みます</li>
+        <li>ファシリの役と、場面の説明は、その回のファシリが読みます</li>
+        <li>マンガの途中に「ここで読む手を止めて」という場面があります。そこで、自分の1年を書きます</li>
+      </ul>
+      <p>うまく読まなくて大丈夫です。ふだん自分が口にしないセリフを声に出すと、ひとりで振り返っていたときには通り過ぎていたところで、手が止まります。</p>
+    </details>
+    <details>
+      <summary>この回でやること</summary>
+      <ol>
+        <li><b>事実を先に、解釈をあとに書きます。</b>「できなかった」は、たいてい解釈です</li>
+        <li><b>月ごとに、いちばんいい仕事と、喜んでくれた人を思い出します。</b>喜んでくれた人の顔が思い浮かぶかどうかが、「充実していた1年」と「忙しかった1年」の分かれ目です</li>
+        <li><b>1年を、ありえるシートに書きます。</b>考え方の筋肉を鍛えるためのシートを、1年の大きさで使います</li>
+        <li><b>書いたシートを、誰かに読んでもらいます。</b>自分の見方は、自分では見えないからです</li>
+        <li><b>2027年の最初の一歩を決めます。</b>24時間以内にできる大きさで、誰か1人が入る形にします</li>
+      </ol>
+    </details>
+    <details>
+      <summary>当日の進行（90分）</summary>
+      <table>
+        <tr><td>10分</td><td>チェックイン：今年、喜んでくれた人の顔を1人。名前は出さずに、その場面だけ</td></tr>
+        <tr><td>5分</td><td>役を決める：ハル・ナツ・アキの3役</td></tr>
+        <tr><td>5分</td><td>読み合わせ①：マンガの1〜3ページ</td></tr>
+        <tr><td>15分</td><td>自分の1年を、月ごとに書く（ひとりで）</td></tr>
+        <tr><td>10分</td><td>読み合わせ②：マンガの4〜8ページ</td></tr>
+        <tr><td>15分</td><td>1年を、ありえるシートに書く（ひとりで）</td></tr>
+        <tr><td>20分</td><td>読んでもらう（2〜3人で）：良い悪いを言わず、「書いた人には見えていなかったかもしれないところ」を1つだけ返します</td></tr>
+        <tr><td>10分</td><td>2027年の最初の一歩</td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>🎤 ファシリをする人へ（1回やったことがあれば、誰でもできます）</summary>
+      <ol>
+        <li><b>手をあげる：</b>このページの「あなたのこと」で「🎤 ファシリをする」を選び、入れる時間を押します</li>
+        <li><b>部屋を用意する：</b>4人そろったら、Zoom などの部屋をつくって、このページの「✅ 開ける時間」に貼ります（参加者のだれが用意してもかまいません）。無料の Zoom は40分で切れるので、90分使える部屋にしてください</li>
+        <li><b>当日：</b>このページのマンガを画面共有し、ファシリのセリフと場面の説明を読みます。時間は「当日の進行（90分）」のとおりです</li>
+        <li><b>3ページ目の終わりで、読む手を止めます。</b>15分、ひとりで自分の1年を書く時間をとります</li>
+        <li><b>読んでもらう時間のはじめに伝えること：</b>良い悪いを言わず、「書いた人には見えていなかったかもしれないところ」を1つだけ返します</li>
+        <li><b>答えを言わない。</b>マンガのファシリと同じように、問いを出して待ちます</li>
+      </ol>
+    </details>
+    <details>
+      <summary>持ち物・形式・参加費</summary>
+      <ul>
+        <li>持ち物：今年の手帳・カレンダー・日記・写真など、1年の事実が残っているもの。スマートフォンのカレンダーで十分です</li>
+        <li>形式：オンライン。部屋（Zoom など）は、その回のだれかが用意して、このページに貼ります</li>
+        <li>人数：🎤 ファシリ1人と参加者3人がいちばん読みやすい人数です。参加者が4人以上のときは、ページごとに役を交代します</li>
+        <li>参加費：与贈制</li>
+        <li>ありえる楽考に参加したことがない方も歓迎します</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+
+<section id="pick">
+  <h2>あなたのこと</h2>
+  <div class="field">
+    <label for="name">ニックネーム</label>
+    <input type="text" id="name" maxlength="30" autocomplete="nickname" placeholder="例：ありえる">
+    <p class="small">この画面に表示されます。ニックネームでかまいません。<br>Discord から来た方は、<b>Discord と同じ名前</b>にしてください（毎朝のお知らせが止まります）。</p>
+    <label style="margin-top:12px">どちらで入りますか</label>
+    <div class="roles" id="roles" role="group" aria-label="どちらで入りますか">
+      <button type="button" class="role" data-role="p" aria-pressed="true">参加する<small>ハル・ナツ・アキの役を読みます</small></button>
+      <button type="button" class="role" data-role="f" aria-pressed="false">🎤 ファシリをする<small>1回やったことがある方。その時間に入れるなら手をあげてください</small></button>
+    </div>
+    <div class="chips" id="fromChips" role="group" aria-label="どこから来ましたか">
+      <button type="button" class="chip" data-from="gc" aria-pressed="false">グループコーチングに参加している</button>
+      <button type="button" class="chip" data-from="arieru" aria-pressed="false">ありえる楽考の参加者</button>
+      <button type="button" class="chip" data-from="new" aria-pressed="false">はじめて</button>
+    </div>
+  </div>
+</section>
+
+<section class="wide">
+  <h2>出られる時間を押す（いくつでも）</h2>
+  <div class="gridbar">
+    <span id="tzNote">時間は日本時間です。押すとすぐ保存されます。もう一度押すと取り消せます。</span>
+    <label><input type="checkbox" id="only">「あと1人」だけ目立たせる</label>
+  </div>
+  <div class="gscroll" id="gscroll"><table id="grid"></table></div>
+  <p class="small">色：薄い青＝だれかいる／黄＝あと1人で開ける／緑＝4人そろった。🎤＝ファシリ、💬＝Discord で日程をくださった方、△＝行けるかもしれない（数えていません）。</p>
+</section>
+
+<section>
+  <h2>連絡先（任意）</h2>
+  <div class="field">
+    <label for="contact">Discord の名前・メールなど</label>
+    <input type="text" id="contact" maxlength="200" placeholder="例：Discord ariel39 ／ name@example.com">
+    <label for="note" style="margin-top:12px">ひとこと（任意）</label>
+    <textarea id="note" maxlength="600" placeholder="例：この週ならほかの時間でも出られます"></textarea>
+    <p class="small">連絡先とひとことは、この画面には表示されません。主催者だけが読みます（集まれないときのご連絡用）。</p>
+  </div>
+</section>
+
+<footer>
+  <ul>
+    <li>4人（🎤 ファシリ1人と参加者3人）そろった時間は、「✅ 開ける時間」に出ます。その回のだれかが Zoom などの部屋を用意して、そこに貼ってください。部屋のアドレスは、その時間に入っている人にだけ表示されます。</li>
+    <li>参加者が4人以上なら、ページごとに役を交代しながら読みます。ファシリが2人いれば、1人は参加者として入れます。</li>
+    <li>ニックネームと選んだ時間は、この画面に表示されます。登録を変えたいときは、同じ端末でこのページを開いて、押し直してください。</li>
+    <li>💬 は、Discord のコメント欄や DM で日程をくださった方です。主催者がこの画面に入れています（お名前は出していません）。この画面で登録し直すと、そちらに置き換わります（少し時間がかかります）。</li>
+  </ul>
+  <p>主催：ありえる楽考　参加費：与贈制</p>
+</footer>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div class="txt" id="barText">ニックネームを入れて、出られる時間を押してください</div>
+    <button class="linkbtn" id="cancelBtn" type="button" hidden>登録を取り消す</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+
+/* ▼FIREBASE ── peace-relay.html・kokoro-sankaku と同じプロジェクト・同じ SDK。
+   web の apiKey は公開してよい値（中身を守っているのは firestore.rules）。 */
+const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBnwVDBTaOVBWS6eSYMc6MR-KtJap0I3RY",
+  authDomain: "peace-relay-2026.firebaseapp.com",
+  projectId: "peace-relay-2026",
+  storageBucket: "peace-relay-2026.firebasestorage.app",
+  messagingSenderId: "305403390718",
+  appId: "1:305403390718:web:037031e070c3d34aa6d3af",
+  measurementId: "G-QGK5K0Q3LP"
+};
+const PUB_COLL  = 'nenfuri2026';          // みんなに見える（ニックネーム・ファシリか参加か・時間）
+const PRIV_COLL = 'nenfuri2026Private';   // 主催者だけが読む（連絡先・ひとこと）。アプリからは読めない
+const ROOM_COLL = 'nenfuri2026Rooms';     // 時間ごとの部屋のアドレス（doc id ＝時間の id。テストは t_ をつける）
+const SEND_TIMEOUT_MS  = 15000;
+const OFFLINE_AFTER_MS = 12000;
+
+/* ▼RANGE ── 選べる時間。firestore.rules の nfSlots（12/22〜12/31・6時〜22時の毎時）と同じにすること。 */
+const FIRST_DAY = '2026-12-22', DAY_COUNT = 10;
+const HOURS = Array.from({ length: 17 }, (_, i) => 6 + i);    // 6:00〜22:00 に始まる回
+const MINUTES = 90;
+const NEED_P = 3;                                              // 参加者の席（ハル・ナツ・アキ）＋ファシリ1人で開く
+const pad = n => String(n).padStart(2, '0');
+const DAYS = Array.from({ length: DAY_COUNT }, (_, i) => {
+  const d = new Date(`${FIRST_DAY}T00:00:00+09:00`); d.setUTCDate(d.getUTCDate() + i);
+  const j = new Date(d.getTime() + 9 * 3600e3);                // 日本時間の日付
+  return { y: j.getUTCFullYear(), m: j.getUTCMonth() + 1, d: j.getUTCDate(), w: j.getUTCDay() };
+});
+const WEEK = '日月火水木金土';
+function slotId(day, h) { return `${pad(day.m)}${pad(day.d)}-${pad(h)}00`; }
+function slotAt(id) { return new Date(`2026-${id.slice(0, 2)}-${id.slice(2, 4)}T${id.slice(5, 7)}:00:00+09:00`); }
+function slotLabel(id, withEnd) {
+  const at = slotAt(id), j = new Date(at.getTime() + 9 * 3600e3);
+  const end = new Date(at.getTime() + MINUTES * 60e3 + 9 * 3600e3);
+  return `${j.getUTCMonth() + 1}/${j.getUTCDate()}（${WEEK[j.getUTCDay()]}）${pad(j.getUTCHours())}:00` +
+    (withEnd ? `〜${pad(end.getUTCHours())}:${pad(end.getUTCMinutes())}` : '');
+}
+const ALL_SLOTS = DAYS.flatMap(day => HOURS.map(h => slotId(day, h)));   // 日付順・時刻順
+
+/* ▼VIDEOS ── 「動画」タブに並べる YouTube。足すときは1行ずつ（start は秒）。 */
+const VIDEOS = [
+  { id: '65rUhz1VR5U', start: 63, title: '昨年（2025年の暮れ）の「1年の振り返り」の紹介動画', note: '日程は昨年のものですが、振り返りの考え方は同じです。1分すぎから再生します。',
+    url: 'https://www.youtube.com/watch?v=65rUhz1VR5U&list=PL5au6sDA9NgXGuLqlbgr4q_865H9grYcB&index=2&t=63s' },
+];
+const APP_URL = 'https://arieru39.github.io/ariel-apps/nenfuri/';
+
+const TEST_MODE = new URLSearchParams(location.search).has('test');
+const LS_KEY = TEST_MODE ? 'nenfuri2026.test' : 'nenfuri2026';
+
+/* ---------- 状態 ---------- */
+const st = {
+  docs: [], rooms: {}, synced: false, conn: 'loading',
+  me: loadMe(), selected: new Set(), dirty: false, saving: false, version: 0, timer: null
+};
+function loadMe() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) { return {}; } }
+function saveMe() { try { localStorage.setItem(LS_KEY, JSON.stringify(st.me)); } catch (e) {} }
+function makeId() {
+  const a = new Uint8Array(12); crypto.getRandomValues(a);
+  return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+}
+if (!st.me.sessionId) { st.me.sessionId = makeId(); saveMe(); }
+if (st.me.role !== 'f') st.me.role = 'p';
+(st.me.slots || []).forEach(id => st.selected.add(id));
+
+/* ---------- 要素 ---------- */
+const $ = id => document.getElementById(id);
+const nameEl = $('name'), contactEl = $('contact'), noteEl = $('note');
+nameEl.value = st.me.name || '';
+contactEl.value = st.me.contact || '';
+noteEl.value = st.me.note || '';
+if (TEST_MODE) $('testbar').hidden = false;
+const localTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Asia/Tokyo';
+const showLocal = localTz !== 'Asia/Tokyo';
+const fmtLocal = new Intl.DateTimeFormat('ja-JP', { timeZone: localTz, month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+if (showLocal) $('tzNote').textContent = `時間は日本時間です（あなたの地域 ${localTz} の時刻は、ますにカーソルを合わせると出ます）。押すとすぐ保存されます。`;
+function isPast(id) { return Date.now() >= slotAt(id).getTime(); }
+
+/* ---------- 数える ---------- */
+function myName() { return nameEl.value.trim() || 'あなた'; }
+function others() { return st.docs.filter(d => d.id !== st.me.docId); }
+function tsMillis(t) { return t && typeof t.toMillis === 'function' ? t.toMillis() : Number.MAX_SAFE_INTEGER; }
+function label(d) { return (d.role === 'f' ? '🎤' : '') + (d.from === 'discord' ? '💬 ' : '') + (d.name || '名前なし'); }
+function peopleIn(id) {
+  const list = others()
+    .filter(d => Array.isArray(d.slots) && d.slots.includes(id))
+    .sort((a, b) => tsMillis(a.createdAt) - tsMillis(b.createdAt))
+    .map(d => ({ name: label(d), f: d.role === 'f', me: false }));
+  if (st.selected.has(id) && !isPast(id)) list.push({ name: (st.me.role === 'f' ? '🎤' : '') + myName(), f: st.me.role === 'f', me: true });
+  return list;
+}
+function maybesIn(id) {
+  return others().filter(d => Array.isArray(d.maybe) && d.maybe.includes(id)
+    && !(Array.isArray(d.slots) && d.slots.includes(id))).map(label);
+}
+// 開くのは「ファシリ1人以上」かつ「4人以上」（ファシリが2人なら1人は参加者として入る）
+function tally(id) {
+  const list = peopleIn(id), F = list.filter(p => p.f).length, n = list.length;
+  const missing = F >= 1 ? Math.max(0, NEED_P + 1 - n) : 1 + Math.max(0, NEED_P - (n - F));
+  const open = F >= 1 && n >= NEED_P + 1;
+  const needF = F === 0;
+  return { list, F, n, missing, open, needF, mine: list.some(p => p.me) };
+}
+function kindOf(t) { return !t.n ? '' : t.open ? 'full' : t.missing === 1 ? 'almost' : 'some'; }
+
+/* ---------- 描く ---------- */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function cellText(t) {
+  if (t.open) return '開ける';
+  if (t.missing === 1) return t.needF ? '🎤あと1人' : 'あと1人';
+  return t.n + '人';
+}
+
+function renderGrid() {
+  const table = $('grid'), keep = document.activeElement && document.activeElement.dataset.key;
+  table.textContent = '';
+  const head = table.appendChild(el('thead')).appendChild(el('tr'));
+  head.appendChild(el('th', null, '開始'));
+  DAYS.forEach(day => head.appendChild(el('th', day.w === 0 ? 'sun' : day.w === 6 ? 'sat' : '', `${day.m}/${day.d}（${WEEK[day.w]}）`)));
+  const body = table.appendChild(el('tbody'));
+  HOURS.forEach(h => {
+    const tr = body.appendChild(el('tr'));
+    tr.appendChild(el('th', null, pad(h) + ':00'));
+    DAYS.forEach(day => {
+      const id = slotId(day, h), t = tally(id), past = isPast(id), mb = past ? [] : maybesIn(id);
+      const b = el('button', `cell ${past ? '' : kindOf(t)}${st.selected.has(id) && !past ? ' mine' : ''}`);
+      b.type = 'button'; b.disabled = past; b.dataset.key = 'c' + id;
+      b.setAttribute('aria-pressed', st.selected.has(id) ? 'true' : 'false');
+      const names = t.list.map(p => p.name).concat(mb.map(x => '△' + x));
+      b.setAttribute('aria-label', slotLabel(id, true) + ' ' + (t.n ? cellText(t) + ' ' + names.join('、') : '0人'));
+      b.title = slotLabel(id, true) + (showLocal ? `（あなたの時刻 ${fmtLocal.format(slotAt(id))}）` : '') + (names.length ? '\n' + names.join('、') : '');
+      if (t.n || mb.length) {
+        b.appendChild(el('strong', null, t.n ? cellText(t) : '△' + mb.length));
+        b.appendChild(el('span', null, names.join('・')));
+      }
+      b.addEventListener('click', () => toggle(id));
+      tr.appendChild(el('td')).appendChild(b);
+    });
+  });
+  if (keep) { const f = table.querySelector(`[data-key="${keep}"]`); if (f) f.focus({ preventScroll: true }); }
+}
+
+function amIn(id) { return st.me.docId && (st.me.slots || []).includes(id) && !st.dirty; }
+
+function roomBox(id) {
+  const box = el('div', 'room');
+  const r = st.rooms[id];
+  if (!amIn(id)) {
+    box.textContent = r ? '部屋：用意されています（この時間に入っている人に表示されます）' : '部屋：まだ用意されていません';
+    return box;
+  }
+  if (r) {
+    box.appendChild(document.createTextNode('部屋：'));
+    const a = el('a', null, r.url.length > 46 ? r.url.slice(0, 46) + '…' : r.url);
+    a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+    box.appendChild(a);
+    box.appendChild(el('span', 'saveline', `（${r.by} さんが用意）`));
+  }
+  const row = el('div', 'row');
+  const inp = el('input');
+  inp.type = 'url'; inp.placeholder = r ? '部屋のアドレスを直すとき' : 'Zoom などの部屋のアドレスを貼る（https://…）';
+  inp.setAttribute('aria-label', '部屋のアドレス');
+  const btn = el('button', null, r ? '直す' : '貼る');
+  btn.type = 'button';
+  btn.addEventListener('click', () => setRoom(id, inp.value.trim()));
+  row.appendChild(inp); row.appendChild(btn);
+  box.appendChild(row);
+  return box;
+}
+
+function copyText(id, t) {
+  const f = t.list.filter(p => p.f).map(p => p.name.replace(/^🎤/, ''));
+  const p = t.list.filter(x => !x.f).map(x => x.name);
+  const r = st.rooms[id];
+  return `【1年の振り返り マンガ劇ワークショップ】\n${slotLabel(id, true)}（日本時間・90分）\n` +
+    `🎤 ファシリ：${f.join('、')}\n参加：${p.join('、')}\n` +
+    `部屋：${r ? r.url : 'まだです（どなたか用意して、ページに貼ってください）'}\nマンガと進め方：${APP_URL}`;
+}
+
+function renderLists() {
+  const almost = $('almostList'), open = $('openList');
+  almost.textContent = ''; open.textContent = '';
+  if (!st.synced) { almost.appendChild(el('div', 'almost-empty', st.conn === 'loading' ? '読み込んでいます…' : 'まだ表示できません（上の案内をご覧ください）')); return; }
+  const future = ALL_SLOTS.filter(id => !isPast(id));
+  const tallies = future.map(id => [id, tally(id)]);
+  const al = tallies.filter(([, t]) => !t.open && t.missing === 1);
+  if (!al.length) {
+    almost.appendChild(el('div', 'almost-empty',
+      tallies.some(([, t]) => t.n) ? 'いまは「あと1人」の時間はありません。だれかがいる時間（青）を押すと、そこが近づきます。'
+                                   : 'まだ誰も選んでいません。下の表で、出られる時間を押してください。'));
+  }
+  for (const [id, t] of al) {
+    const row = el('div', 'almost-item');
+    const w = el('div', 'when', slotLabel(id, true));
+    w.appendChild(el('span', 'need', t.needF ? '🎤 ファシリがいれば開けます（1回やったことがある方）' : '参加者があと1人で開けます'));
+    w.appendChild(el('span', 'who', t.list.map(p => p.me ? p.name + '（あなた）' : p.name).join('・')));
+    row.appendChild(w);
+    const canFill = !t.needF || st.me.role === 'f';
+    const b = el('button', 'btn' + (canFill && !st.selected.has(id) ? ' pulse' : ''),
+      st.selected.has(id) ? '✓ 選びました' : canFill ? (t.needF ? '🎤 ファシリで入る' : 'ここに入る') : 'ファシリ募集中');
+    b.type = 'button';
+    b.disabled = st.selected.has(id) || !canFill;
+    b.addEventListener('click', () => toggle(id, true));
+    row.appendChild(b);
+    almost.appendChild(row);
+  }
+  const op = tallies.filter(([, t]) => t.open);
+  if (!op.length) open.appendChild(el('div', 'almost-empty', 'まだありません。🎤 ファシリ1人と参加者3人がそろうと、ここに出ます。'));
+  for (const [id, t] of op) {
+    const item = el('div', 'open-item');
+    item.appendChild(el('div', 'when', slotLabel(id, true)));
+    item.appendChild(el('div', 'who', t.list.map(p => p.me ? p.name + '（あなた）' : p.name).join('・')));
+    item.appendChild(roomBox(id));
+    if (amIn(id)) {
+      const c = el('button', 'mini', '文面をコピー');
+      c.type = 'button'; c.style.marginTop = '6px';
+      c.addEventListener('click', () => copy(copyText(id, t)));
+      item.appendChild(c);
+    }
+    open.appendChild(item);
+  }
+}
+
+function renderBar() {
+  const txt = $('barText'); txt.textContent = '';
+  const picked = ALL_SLOTS.filter(id => st.selected.has(id) && !isPast(id));
+  if (st.saving || st.dirty) {
+    txt.appendChild(document.createTextNode(!nameEl.value.trim() ? 'ニックネームを入れると保存されます' : '保存しています…'));
+  } else if (!picked.length) {
+    txt.textContent = st.me.docId ? '選んだ時間はありません（登録は残っています）' : 'ニックネームを入れて、出られる時間を押してください';
+  } else {
+    txt.appendChild(document.createTextNode(`${myName()}さん（${st.me.role === 'f' ? '🎤 ファシリ' : '参加'}）：${picked.length}つ選んでいます。`));
+    const willOpen = picked.filter(id => tally(id).open);
+    if (willOpen.length) txt.appendChild(el('b', null, ` ${willOpen.map(id => slotLabel(id)).join('・')} は開けます。`));
+  }
+  $('cancelBtn').hidden = !st.me.docId;
+}
+
+function renderStatus() {
+  const line = $('statusline');
+  line.className = 'statusline';
+  if (st.conn === 'loading') { line.textContent = 'みんなの登録を読み込んでいます…'; return; }
+  if (st.conn === 'denied') { line.className += ' warn'; line.textContent = 'まだ準備中です。主催者が公開の設定を終えるまで、登録できません。少し時間をおいて開き直してください。'; return; }
+  if (st.conn === 'offline' || st.conn === 'unreachable') { line.className += ' warn'; line.textContent = 'つながりません。通信の状態を確かめて、開き直してください。'; return; }
+  const active = st.docs.filter(d => (Array.isArray(d.slots) && d.slots.length) || (Array.isArray(d.maybe) && d.maybe.length));
+  const f = active.filter(d => d.role === 'f').length, dc = active.filter(d => d.from === 'discord').length;
+  line.textContent = active.length
+    ? `いま ${active.length}人が時間を選んでいます（🎤 ファシリ ${f}人` + (dc ? `・💬 Discord でお返事をくださった方 ${dc}人` : '') + '）。'
+    : 'まだ誰も選んでいません。最初の1人になりませんか。';
+}
+
+function renderRoles() {
+  document.querySelectorAll('#roles .role').forEach(b => b.setAttribute('aria-pressed', b.dataset.role === st.me.role ? 'true' : 'false'));
+}
+function renderAll() { renderStatus(); renderLists(); renderGrid(); renderBar(); renderRoles(); }
+
+/* ---------- 操作（押すとすぐ保存） ---------- */
+function toggle(id, onlyAdd) {
+  if (isPast(id)) return;
+  if (st.selected.has(id)) { if (onlyAdd) return; st.selected.delete(id); }
+  else st.selected.add(id);
+  changed();
+}
+function changed() {
+  st.dirty = true; st.version++;
+  renderAll();
+  if (!nameEl.value.trim()) {
+    if (!st.nameHinted) { st.nameHinted = true; toast('ニックネームを入れると保存されます'); }
+    return;
+  }
+  clearTimeout(st.timer); st.timer = setTimeout(save, 700);
+}
+nameEl.addEventListener('change', () => { if (nameEl.value.trim() && (st.dirty || st.me.docId)) changed(); });
+nameEl.addEventListener('input', () => { renderGrid(); renderBar(); });
+nameEl.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) nameEl.blur(); });
+document.querySelectorAll('#roles .role').forEach(b => b.addEventListener('click', () => {
+  if (st.me.role === b.dataset.role) return;
+  st.me.role = b.dataset.role; saveMe();
+  if (st.me.docId || st.selected.size) changed(); else renderAll();
+}));
+document.querySelectorAll('#fromChips .chip').forEach(c => {
+  c.setAttribute('aria-pressed', c.dataset.from === st.me.from ? 'true' : 'false');
+  c.addEventListener('click', () => {
+    st.me.from = (st.me.from === c.dataset.from) ? '' : c.dataset.from;
+    document.querySelectorAll('#fromChips .chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.from === st.me.from ? 'true' : 'false'));
+    saveMe();
+    if (st.me.docId) changed();
+  });
+});
+[contactEl, noteEl].forEach(x => x.addEventListener('change', () => { if (st.me.docId) changed(); }));
+$('only').addEventListener('change', e => $('gscroll').classList.toggle('only', e.target.checked));
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
+}
+function copy(text) {
+  const done = ok => toast(ok ? 'コピーしました。Discord などに貼って、ほかの3人に知らせてください' : 'コピーできませんでした');
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+  else done(false);
+}
+function withTimeout(p) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => { const e = new Error('timeout'); e.code = 'timeout'; rej(e); }, SEND_TIMEOUT_MS))]);
+}
+function errText(e) {
+  const c = e && e.code;
+  if (c === 'permission-denied') return 'まだ準備中のため保存できませんでした。少し時間をおいてください。';
+  if (c === 'timeout' || c === 'unavailable' || c === 'sdk-unreachable') return 'つながらず、保存できませんでした。もう一度押してください。';
+  return '保存できませんでした。もう一度押してください。';
+}
+
+async function save() {
+  clearTimeout(st.timer);
+  const name = nameEl.value.trim();
+  if (!st.dirty || st.saving || !name) return;
+  st.saving = true; renderBar();
+  const sent = st.version;
+  const slots = ALL_SLOTS.filter(id => st.selected.has(id) && !isPast(id));
+  try {
+    const fb = await firebaseReady();
+    const data = { v: 1, name, role: st.me.role, from: st.me.from || '', slots,
+                   sessionId: st.me.sessionId, updatedAt: fb.m.serverTimestamp() };
+    if (TEST_MODE) data.isTest = true;
+    if (st.me.docId) {
+      await withTimeout(fb.m.updateDoc(fb.m.doc(fb.db, PUB_COLL, st.me.docId), data));
+    } else {
+      data.createdAt = fb.m.serverTimestamp();
+      const ref = await withTimeout(fb.m.addDoc(fb.m.collection(fb.db, PUB_COLL), data));
+      st.me.docId = ref.id;
+    }
+    st.me.name = name; st.me.slots = slots; saveMe();
+    const contact = contactEl.value.trim(), note = noteEl.value.trim();
+    const sig = contact + '\u0000' + note;
+    if ((contact || note) && sig !== st.me.privSig) {
+      const p = { v: 1, createdAt: fb.m.serverTimestamp(), name, refId: st.me.docId };
+      if (contact) p.contact = contact;
+      if (note) p.note = note;
+      if (TEST_MODE) p.isTest = true;
+      await withTimeout(fb.m.addDoc(fb.m.collection(fb.db, PRIV_COLL), p));
+      st.me.privSig = sig; st.me.contact = contact; st.me.note = note; saveMe();
+    }
+    st.saving = false;
+    if (sent !== st.version) { save(); return; }          // 保存中に押し直されたら、もう一度
+    st.dirty = false;
+    const opened = slots.filter(id => tally(id).open);
+    toast(opened.length ? `保存しました。${opened.map(id => slotLabel(id)).join('・')} は4人そろいました。「✅ 開ける時間」で部屋を用意してください。`
+                        : '保存しました。「あと1人」の時間は、この画面のいちばん上にいつでも出ます。');
+  } catch (e) {
+    console.warn('save failed', e);
+    st.saving = false;
+    toast(errText(e));
+  }
+  renderAll();
+}
+
+async function setRoom(id, url) {
+  if (!/^https:\/\/\S+$/.test(url)) { toast('https:// から始まる部屋のアドレスを貼ってください'); return; }
+  try {
+    const fb = await firebaseReady();
+    const ref = fb.m.doc(fb.db, ROOM_COLL, (TEST_MODE ? 't_' : '') + id);
+    const by = nameEl.value.trim() || st.me.name || '名前なし';
+    if (st.rooms[id]) {
+      await withTimeout(fb.m.updateDoc(ref, { url, by, sessionId: st.me.sessionId, updatedAt: fb.m.serverTimestamp() }));
+    } else {
+      const d = { v: 1, url, by, sessionId: st.me.sessionId, createdAt: fb.m.serverTimestamp(), updatedAt: fb.m.serverTimestamp() };
+      if (TEST_MODE) d.isTest = true;
+      await withTimeout(fb.m.setDoc(ref, d));
+    }
+    toast('部屋を貼りました。この時間に入っている人に表示されます');
+  } catch (e) { toast(errText(e)); }
+}
+
+$('cancelBtn').addEventListener('click', async () => {
+  if (!st.me.docId) return;
+  if (!confirm('登録を取り消しますか？（選んだ時間から、あなたの名前が外れます）')) return;
+  try {
+    const fb = await firebaseReady();
+    await withTimeout(fb.m.deleteDoc(fb.m.doc(fb.db, PUB_COLL, st.me.docId)));
+    st.me.docId = null; st.me.slots = []; saveMe();
+    st.selected.clear(); st.dirty = false;
+    toast('登録を取り消しました。');
+  } catch (e) { toast(errText(e)); }
+  renderAll();
+});
+
+/* ---------- Firebase ---------- */
+let fbPromise = null;
+function firebaseReady() {
+  if (!fbPromise) {
+    fbPromise = Promise.all([
+      import(FIREBASE_SDK + 'firebase-app.js'),
+      import(FIREBASE_SDK + 'firebase-firestore.js')
+    ]).then(([appMod, fsMod]) => {
+      const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+      return { m: fsMod, db: fsMod.getFirestore(app) };
+    }).catch(e => {
+      fbPromise = null;
+      const err = new Error('sdk-unreachable'); err.code = 'sdk-unreachable'; throw err;
+    });
+  }
+  return fbPromise;
+}
+
+function subscribe() {
+  firebaseReady().then(fb => {
+    setTimeout(() => { if (!st.synced && st.conn === 'loading') { st.conn = 'offline'; renderAll(); } }, OFFLINE_AFTER_MS);
+    fb.m.onSnapshot(fb.m.collection(fb.db, PUB_COLL), { includeMetadataChanges: true }, snap => {
+      if (snap.metadata.fromCache && !st.synced) return;      // サーバーとつながる前の0件を見せない
+      st.synced = true; st.conn = 'live';
+      st.docs = snap.docs
+        .filter(d => !d.metadata.hasPendingWrites)
+        .map(d => Object.assign({}, d.data(), { id: d.id }))
+        .filter(d => TEST_MODE ? d.isTest === true : d.isTest !== true);
+      if (st.me.docId) {
+        const mineDoc = st.docs.find(d => d.id === st.me.docId);
+        if (!mineDoc && !snap.metadata.hasPendingWrites && !st.saving) {
+          st.me.docId = null; saveMe();                       // 取り消された／見つからない：端末の記録だけ外す
+        } else if (mineDoc && !st.dirty && !st.saving) {
+          st.selected = new Set(mineDoc.slots || []);
+        }
+      }
+      renderAll();
+    }, err => {
+      console.warn('snapshot error', err && err.code);
+      st.conn = (err && err.code === 'permission-denied') ? 'denied' : 'offline';
+      renderAll();
+    });
+    fb.m.onSnapshot(fb.m.collection(fb.db, ROOM_COLL), snap => {
+      const rooms = {};
+      snap.docs.forEach(d => {
+        const x = d.data();
+        if (TEST_MODE ? x.isTest !== true : x.isTest === true) return;
+        rooms[d.id.replace(/^t_/, '')] = x;
+      });
+      st.rooms = rooms; renderLists();
+    }, () => {});
+  }, () => { st.conn = 'unreachable'; renderAll(); });
+}
+
+/* ---------- マンガ・動画・文章 ---------- */
+function showTab(name, scroll) {
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+  document.querySelectorAll('.panel').forEach(p => { p.hidden = p.dataset.panel !== name; });
+  if (scroll) $('know').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.go, true)));
+
+const manga = $('manga');
+const pages = manga.querySelectorAll('figure');
+function mangaIndex() { return Math.round(manga.scrollLeft / Math.max(1, manga.clientWidth + 10)); }
+function mangaNav() {
+  const i = Math.min(pages.length - 1, Math.max(0, mangaIndex()));
+  $('mCount').textContent = `${i + 1} / ${pages.length}`;
+  $('mPrev').disabled = i === 0;
+  $('mNext').disabled = i === pages.length - 1;
+}
+function mangaGo(d) {
+  const i = Math.min(pages.length - 1, Math.max(0, mangaIndex() + d));
+  pages[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+}
+manga.addEventListener('scroll', () => { clearTimeout(manga._t); manga._t = setTimeout(mangaNav, 80); });
+$('mPrev').addEventListener('click', () => mangaGo(-1));
+$('mNext').addEventListener('click', () => mangaGo(1));
+mangaNav();
+
+(function renderVideos() {
+  const box = $('videos');
+  for (const v of VIDEOS) {
+    const b = el('button', 'yt');
+    b.type = 'button';
+    b.setAttribute('aria-label', v.title + 'を再生');
+    b.style.backgroundImage = `url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`;
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&start=${v.start || 0}`;
+      f.title = v.title;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      const box2 = el('div', 'ytbox');
+      box2.appendChild(f);
+      b.replaceWith(box2);
+    }, { once: true });
+    box.appendChild(b);
+    const cap = el('p', 'vcap');
+    cap.appendChild(el('b', null, v.title));
+    cap.appendChild(document.createTextNode('　' + v.note + '　'));
+    const a = el('a', null, 'YouTube で開く');
+    a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
+    cap.appendChild(a);
+    box.appendChild(cap);
+  }
+})();
+
+renderAll();
+subscribe();
+setInterval(renderAll, 60 * 1000);   // 始まった時間を押せなくする
+</script>
+</body>
+</html>

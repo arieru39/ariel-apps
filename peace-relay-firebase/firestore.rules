@@ -76,6 +76,222 @@ service cloud.firestore {
       allow delete: if true;
     }
 
+    // ==========================================================================
+    // 2026-12-10 追加：読書会「心のつかみ方」小さな3つの問い（kokoro-sankaku/index.html）
+    //
+    // 上の peace-relay の2コレクションには手を入れていない（このブロックを足しただけ）。
+    // 冒頭の「participants / updates の2つに限定」は peace-relay 部分の説明で、
+    // いまはこの2コレクションも許可している。
+    //
+    //   kokoroSankaku        … みんなに見える答え。誰でも読める。アプリからは作るだけ（直せない・消せない）
+    //   kokoroSankakuPrivate … 主催者だけが読む（連絡先・載せない感想など）。アプリからは作るだけ・読めない
+    //                          → 読むのは Firebase コンソール（IAM で入るので、このルールは通らない）
+    //
+    // 選択肢の code は kokoro-sankaku/index.html の ▼CODES と一字一句同じにすること。
+    // 文字数の上限は、アプリ側（感想600・ニックネーム30 など）より広く取ってある
+    // （size() が文字数でもバイト数でも、アプリで書ける長さを落とさないため）。
+    // ==========================================================================
+
+    // ---------- 心のつかみ方：みんなに見える答え ----------
+    match /kokoroSankaku/{docId} {
+
+      function kkStr(v, maxLen) {
+        return v is string && v.size() > 0 && v.size() <= maxLen;
+      }
+
+      function kkCodes(v, allowed, maxSize) {
+        return v is list
+            && v.size() <= maxSize
+            && v.hasOnly(allowed)
+            && v.toSet().size() == v.size();
+      }
+
+      function kkValid(d) {
+        return d.keys().hasOnly(['v', 'createdAt', 'reached', 'ideas', 'wroteKansou', 'kansou',
+                                 'style', 'days', 'times', 'book', 'notice', 'pieces',
+                                 'wroteStrengths', 'nickname', 'isTest'])
+            && d.keys().hasAll(['v', 'createdAt', 'reached', 'ideas', 'wroteKansou',
+                                'style', 'days', 'times', 'book', 'notice', 'pieces', 'wroteStrengths'])
+            && d.v == 1
+            && d.createdAt == request.time
+            && d.reached is int && d.reached >= 0 && d.reached <= 3
+            && kkCodes(d.ideas, ['rings', 'meters', 'spotlight', 'receive', 'bbq',
+                                 'smallYes', 'choices', 'kabeuchi', 'why', 'notYet'], 10)
+            && d.wroteKansou is bool
+            && (!('kansou' in d) || (kkStr(d.kansou, 2000) && d.wroteKansou == true))
+            && d.style in ['', 'ume', 'take', 'matsu', 'notYet']
+            && kkCodes(d.days, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sunHol', 'unknown'], 8)
+            && kkCodes(d.times, ['morning', 'noon', 'afternoon', 'evening', 'late', 'unknown'], 6)
+            && d.book in ['', 'read', 'reading', 'notYet']
+            && d.notice is bool
+            && kkCodes(d.pieces, ['ume_omote', 'ume_ura_help', 'ume_ura_notice', 'ume_uraura_share',
+                                  'take_omote_report', 'take_ura_brainstorm', 'take_ura_cohost', 'take_uraura_invite',
+                                  'matsu_omote_continue', 'matsu_ura_host', 'matsu_ura_facilitate', 'matsu_uraura_supporter',
+                                  'pass'], 13)
+            && d.wroteStrengths is bool
+            && (!('nickname' in d) || kkStr(d.nickname, 100))
+            && (!('isTest' in d) || d.isTest is bool);
+      }
+
+      allow read: if true;
+      allow create: if kkValid(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ---------- 心のつかみ方：主催者だけが読む ----------
+    match /kokoroSankakuPrivate/{docId} {
+
+      function kkpStr(v, maxLen) {
+        return v is string && v.size() > 0 && v.size() <= maxLen;
+      }
+
+      function kkpValid(d) {
+        return d.keys().hasOnly(['v', 'createdAt', 'notice', 'nickname', 'email', 'discord',
+                                 'kansou', 'strengths', 'isTest'])
+            && d.keys().hasAll(['v', 'createdAt', 'notice'])
+            && d.keys().hasAny(['nickname', 'email', 'discord', 'kansou', 'strengths'])
+            && d.v == 1
+            && d.createdAt == request.time
+            && d.notice is bool
+            && (!('nickname' in d)  || kkpStr(d.nickname, 100))
+            && (!('email' in d)     || kkpStr(d.email, 400))
+            && (!('discord' in d)   || kkpStr(d.discord, 200))
+            && (!('kansou' in d)    || kkpStr(d.kansou, 2000))
+            && (!('strengths' in d) || kkpStr(d.strengths, 2000))
+            && (!('isTest' in d)    || d.isTest is bool);
+      }
+
+      allow read: if false;
+      allow create: if kkpValid(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ==========================================================================
+    // 2026-12-22 追加：1年の振り返り マンガ劇ワークショップの日程あわせ（nenfuri/index.html）
+    //
+    // 上の peace-relay・kokoroSankaku のブロックには手を入れていない（このブロックを足しただけ）。
+    //
+    //   nenfuri2026        … ニックネームと出られる時間帯。誰でも読める（「あと1人」を見せるため）
+    //   nenfuri2026Private … 連絡先・ひとこと。アプリからは作るだけ・読めない（主催者は IAM で読む）
+    //
+    // 時間の id は MMDD-HH00（12/22〜12/31 の 6時〜22時に始まる回・170個）。nenfuri/index.html の ▼RANGE と同じにすること。
+    // 2026-12-22 昼：鈴木さんがいなくても開ける形に作り直した（「ファシリは1回やれば誰でもできるので、私に依存しない形で」）。
+    //   role … 'p' 参加者／'f' ファシリ（その時間に入れるファシリが手をあげる）。
+    //   nenfuri2026Rooms … 時間ごとの部屋のアドレス。その回のだれかが貼る。
+    //
+    // from == 'discord' は、Discord のコメント欄・Bot への DM で日程をくれた人を、主催者の
+    // スクリプト（Vault の tools/nenfuri_sync.py）が取り込んだもの。doc id は dc-<Discord の ID>。
+    // maybe は「△・かもしれない」の時間帯（席には数えない）。アプリの登録では使わない。
+    // ==========================================================================
+
+    // ---------- 1年の振り返り：ニックネームと時間帯 ----------
+    match /nenfuri2026/{docId} {
+
+      function nfSlots(v) {
+        return v is list
+            && v.size() <= 170
+            && v.toSet().size() == v.size()
+            && v.hasOnly(['1222-0600', '1222-0700', '1222-0800', '1222-0900', '1222-1000', '1222-1100', '1222-1200', '1222-1300',
+                          '1222-1400', '1222-1500', '1222-1600', '1222-1700', '1222-1800', '1222-1900', '1222-2000', '1222-2100',
+                          '1222-2200', '1223-0600', '1223-0700', '1223-0800', '1223-0900', '1223-1000', '1223-1100', '1223-1200',
+                          '1223-1300', '1223-1400', '1223-1500', '1223-1600', '1223-1700', '1223-1800', '1223-1900', '1223-2000',
+                          '1223-2100', '1223-2200', '1224-0600', '1224-0700', '1224-0800', '1224-0900', '1224-1000', '1224-1100',
+                          '1224-1200', '1224-1300', '1224-1400', '1224-1500', '1224-1600', '1224-1700', '1224-1800', '1224-1900',
+                          '1224-2000', '1224-2100', '1224-2200', '1225-0600', '1225-0700', '1225-0800', '1225-0900', '1225-1000',
+                          '1225-1100', '1225-1200', '1225-1300', '1225-1400', '1225-1500', '1225-1600', '1225-1700', '1225-1800',
+                          '1225-1900', '1225-2000', '1225-2100', '1225-2200', '1226-0600', '1226-0700', '1226-0800', '1226-0900',
+                          '1226-1000', '1226-1100', '1226-1200', '1226-1300', '1226-1400', '1226-1500', '1226-1600', '1226-1700',
+                          '1226-1800', '1226-1900', '1226-2000', '1226-2100', '1226-2200', '1227-0600', '1227-0700', '1227-0800',
+                          '1227-0900', '1227-1000', '1227-1100', '1227-1200', '1227-1300', '1227-1400', '1227-1500', '1227-1600',
+                          '1227-1700', '1227-1800', '1227-1900', '1227-2000', '1227-2100', '1227-2200', '1228-0600', '1228-0700',
+                          '1228-0800', '1228-0900', '1228-1000', '1228-1100', '1228-1200', '1228-1300', '1228-1400', '1228-1500',
+                          '1228-1600', '1228-1700', '1228-1800', '1228-1900', '1228-2000', '1228-2100', '1228-2200', '1229-0600',
+                          '1229-0700', '1229-0800', '1229-0900', '1229-1000', '1229-1100', '1229-1200', '1229-1300', '1229-1400',
+                          '1229-1500', '1229-1600', '1229-1700', '1229-1800', '1229-1900', '1229-2000', '1229-2100', '1229-2200',
+                          '1230-0600', '1230-0700', '1230-0800', '1230-0900', '1230-1000', '1230-1100', '1230-1200', '1230-1300',
+                          '1230-1400', '1230-1500', '1230-1600', '1230-1700', '1230-1800', '1230-1900', '1230-2000', '1230-2100',
+                          '1230-2200', '1231-0600', '1231-0700', '1231-0800', '1231-0900', '1231-1000', '1231-1100', '1231-1200',
+                          '1231-1300', '1231-1400', '1231-1500', '1231-1600', '1231-1700', '1231-1800', '1231-1900', '1231-2000',
+                          '1231-2100', '1231-2200']);
+      }
+
+      function nfValid(d) {
+        return d.keys().hasOnly(['v', 'name', 'role', 'from', 'slots', 'maybe', 'sessionId', 'createdAt', 'updatedAt', 'isTest'])
+            && d.keys().hasAll(['v', 'name', 'role', 'from', 'slots', 'sessionId', 'createdAt', 'updatedAt'])
+            && d.role in ['p', 'f']
+            && d.v == 1
+            && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+            && d.from in ['', 'gc', 'arieru', 'new', 'discord']
+            && nfSlots(d.slots)
+            && (!('maybe' in d) || nfSlots(d.maybe))
+            && d.sessionId is string && d.sessionId.size() >= 8 && d.sessionId.size() <= 64
+            && d.updatedAt == request.time
+            && (!('isTest' in d) || d.isTest is bool);
+      }
+
+      allow read: if true;
+
+      allow create: if nfValid(request.resource.data)
+                    && request.resource.data.createdAt == request.time;
+
+      // 自分の登録だけ直せる（sessionId はアプリが端末に覚えている。peace-relay と同じ考え方）
+      allow update: if nfValid(request.resource.data)
+                    && request.resource.data.sessionId == resource.data.sessionId
+                    && request.resource.data.createdAt == resource.data.createdAt;
+
+      // 取り消し。Auth が無いので本人性は検証できない（アプリ側で自分の登録だけに出している）
+      allow delete: if true;
+    }
+
+    // ---------- 1年の振り返り：時間ごとの部屋のアドレス（その回のだれかが貼る） ----------
+    match /nenfuri2026Rooms/{slotId} {
+
+      function nfrValid(d) {
+        return d.keys().hasOnly(['v', 'url', 'by', 'sessionId', 'createdAt', 'updatedAt', 'isTest'])
+            && d.keys().hasAll(['v', 'url', 'by', 'sessionId', 'createdAt', 'updatedAt'])
+            && d.v == 1
+            && d.url is string && d.url.size() <= 400 && d.url.matches('https://[^ ]+')
+            && d.by is string && d.by.size() > 0 && d.by.size() <= 60
+            && d.sessionId is string && d.sessionId.size() >= 8 && d.sessionId.size() <= 64
+            && d.updatedAt == request.time
+            && (!('isTest' in d) || d.isTest is bool);
+      }
+
+      allow read: if true;
+      allow create: if slotId.matches('(t_)?12(2[2-9]|3[01])-(0[6-9]|1[0-9]|2[0-2])00')
+                    && nfrValid(request.resource.data)
+                    && request.resource.data.createdAt == request.time;
+      // だれでも直せる（貼った人が来られなくなったとき、ほかの人が貼り直せるように）
+      allow update: if nfrValid(request.resource.data)
+                    && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if true;
+    }
+
+    // ---------- 1年の振り返り：主催者だけが読む ----------
+    match /nenfuri2026Private/{docId} {
+
+      function nfpStr(v, maxLen) {
+        return v is string && v.size() > 0 && v.size() <= maxLen;
+      }
+
+      function nfpValid(d) {
+        return d.keys().hasOnly(['v', 'createdAt', 'name', 'refId', 'contact', 'note', 'isTest'])
+            && d.keys().hasAll(['v', 'createdAt', 'name'])
+            && d.keys().hasAny(['contact', 'note'])
+            && d.v == 1
+            && d.createdAt == request.time
+            && nfpStr(d.name, 60)
+            && (!('refId' in d)   || nfpStr(d.refId, 64))
+            && (!('contact' in d) || nfpStr(d.contact, 400))
+            && (!('note' in d)    || nfpStr(d.note, 1200))
+            && (!('isTest' in d)  || d.isTest is bool);
+      }
+
+      allow read: if false;
+      allow create: if nfpValid(request.resource.data);
+      allow update, delete: if false;
+    }
+
     // ---------- 上記以外は全面禁止 ----------
     match /{document=**} {
       allow read, write: if false;
